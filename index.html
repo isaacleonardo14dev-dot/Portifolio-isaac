@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Portfólio | Isaac Sobral</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        :root{
+            --bg:#0b0f19;
+            --card:#151d30;
+            --primary:#00f2fe;
+            --secondary:#9b51e0;
+            --text:#f4f6fa;
+            --muted:#9aa7bd;
+            --transition:0.3s ease;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.6;
+        }
+
+        /* NAVBAR */
+
+        header{
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            background:rgba(11,15,25,0.92);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav{
+            max-width:1200px;
+            margin:auto;
+            padding:1rem 2rem;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        .logo{
+            font-size:1.5rem;
+            font-weight:700;
+            background:linear-gradient(45deg,var(--primary),var(--secondary));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:2rem;
+            list-style:none;
+        }
+
+        .nav-links a{
+            color:var(--text);
+            text-decoration:none;
+            transition:var(--transition);
+            position:relative;
+        }
+
+        .nav-links a::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:-5px;
+            width:0;
+            height:2px;
+            background:var(--primary);
+            transition:var(--transition);
+        }
+
+        .nav-links a:hover{
+            color:var(--primary);
+        }
+
+        .nav-links a:hover::after{
+            width:100%;
+        }
+
+        /* HERO */
+
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:2rem;
+            background:
+            radial-gradient(circle at top right, rgba(155,81,224,0.15), transparent 30%),
+            radial-gradient(circle at bottom left, rgba(0,242,254,0.1), transparent 30%);
+        }
+
+        .hero-content{
+            max-width:850px;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            margin-bottom:1rem;
+        }
+
+        .hero h1 span{
+            background:linear-gradient(45deg,var(--primary),var(--secondary));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .hero h2{
+            color:var(--muted);
+            font-weight:400;
+            margin-bottom:2rem;
+        }
+
+        .hero p{
+            color:var(--muted);
+            font-size:1.1rem;
+            margin-bottom:2rem;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:1rem;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:0.9rem 2rem;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:600;
+            transition:var(--transition);
+        }
+
+        .btn-primary{
+            background:linear-gradient(45deg,var(--primary),var(--secondary));
+            color:#000;
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 20px rgba(0,242,254,0.25);
+        }
+
+        .btn-secondary{
+            border:2px solid var(--primary);
+            color:var(--primary);
+        }
+
+        .btn-secondary:hover{
+            background:rgba(0,242,254,0.1);
+            transform:translateY(-3px);
+        }
+
+        /* SECTIONS */
+
+        section{
+            padding:6rem 2rem;
+            max-width:1200px;
+            margin:auto;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:2.2rem;
+            margin-bottom:3rem;
+        }
+
+        .section-title::after{
+            content:"";
+            display:block;
+            width:60px;
+            height:3px;
+            background:var(--primary);
+            margin:10px auto 0;
+            border-radius:5px;
+        }
+
+        /* SKILLS */
+
+        .skills{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:2rem;
+        }
+
+        .skill-card{
+            background:var(--card);
+            padding:2rem;
+            border-radius:15px;
+            text-align:center;
+            transition:var(--transition);
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .skill-card:hover{
+            transform:translateY(-10px);
+            border-color:var(--primary);
+            box-shadow:0 10px 25px rgba(0,242,254,0.12);
+        }
+
+        .skill-card i{
+            font-size:3rem;
+            margin-bottom:1rem;
+        }
+
+        .skill-card h3{
+            margin-bottom:0.5rem;
+        }
+
+        .skill-card p{
+            color:var(--muted);
+        }
+
+        /* PROJECTS */
+
+        .projects{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:2rem;
+        }
+
+        .project-card{
+            background:var(--card);
+            border-radius:15px;
+            overflow:hidden;
+            transition:var(--transition);
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .project-card:hover{
+            transform:translateY(-10px);
+            border-color:var(--secondary);
+            box-shadow:0 15px 30px rgba(155,81,224,0.2);
+        }
+
+        .project-top{
+            padding:2rem;
+            text-align:center;
+            font-size:3rem;
+            background:linear-gradient(
+                135deg,
+                rgba(0,242,254,0.08),
+                rgba(155,81,224,0.08)
+            );
+        }
+
+        .project-content{
+            padding:2rem;
+        }
+
+        .project-content h3{
+            margin-bottom:1rem;
+        }
+
+        .project-content p{
+            color:var(--muted);
+            margin-bottom:1.5rem;
+        }
+
+        .badges{
+            display:flex;
+            flex-wrap:wrap;
+            gap:0.5rem;
+            margin-bottom:1.5rem;
+        }
+
+        .badge{
+            padding:0.3rem 0.8rem;
+            border-radius:20px;
+            font-size:0.8rem;
+            border:1px solid rgba(0,242,254,0.2);
+            color:var(--primary);
+            background:rgba(255,255,255,0.03);
+        }
+
+        .project-link{
+            text-decoration:none;
+            color:var(--primary);
+            font-weight:600;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#060910;
+            padding:4rem 2rem;
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,0.05);
+        }
+
+        .socials{
+            display:flex;
+            justify-content:center;
+            gap:2rem;
+            margin-bottom:2rem;
+        }
+
+        .socials a{
+            color:var(--text);
+            font-size:1.8rem;
+            transition:var(--transition);
+        }
+
+        .socials a:hover{
+            color:var(--primary);
+            transform:translateY(-5px);
+        }
+
+        footer p{
+            color:var(--muted);
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width:768px){
+
+            .nav-links{
+                display:none;
+            }
+
+            .hero h1{
+                font-size:2.7rem;
+            }
+
+            .hero h2{
+                font-size:1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="nav">
+
+            <div class="logo">Isaac.dev</div>
+
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <h1>Olá, eu sou <span>Isaac Sobral</span></h1>
+
+            <h2>
+                Desenvolvedor em formação • Engenharia de Software
+            </h2>
+
+            <p>
+                Sou uma pessoa dedicada, curiosa e em constante evolução.
+                Tenho facilidade para aprender, me adaptar a novos desafios
+                e buscar soluções criativas para diferentes situações.
+
+                <br><br>
+
+                Tenho interesse em tecnologia, desenvolvimento pessoal,
+                comunicação e aprendizado contínuo, sempre buscando evoluir
+                profissionalmente e desenvolver novas habilidades.
+
+                <br><br>
+
+                Acredito que disciplina, esforço e consistência são essenciais
+                para alcançar grandes objetivos.
+            </p>
+
+            <div class="buttons">
+                <a href="#projetos" class="btn btn-primary">
+                    Ver Projetos
+                </a>
+
+                <a href="#contato" class="btn btn-secondary">
+                    Entrar em Contato
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HABILIDADES -->
+
+    <section id="habilidades">
+
+        <h2 class="section-title">Conhecimentos</h2>
+
+        <div class="skills">
+
+            <div class="skill-card">
+                <i class="fab fa-java" style="color:#f89820;"></i>
+                <h3>Java</h3>
+                <p>Programação Orientada a Objetos e lógica avançada.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-python" style="color:#3776ab;"></i>
+                <h3>Python</h3>
+                <p>Scripts, automações e desenvolvimento de soluções.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-code" style="color:#00f2fe;"></i>
+                <h3>Lógica</h3>
+                <p>Estruturas, algoritmos e resolução de problemas.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-database" style="color:#336791;"></i>
+                <h3>Banco de Dados</h3>
+                <p>Modelagem relacional e organização de dados.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJETOS -->
+
+    <section id="projetos">
+
+        <h2 class="section-title">Projetos</h2>
+
+        <div class="projects">
+
+            <!-- PROJETO 1 -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+                    <i class="fab fa-python" style="color:#3776ab;"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Validador de Redes e IPs</h3>
+
+                    <p>
+                        Ferramenta desenvolvida em Python para análise
+                        de endereços IP, sub-redes e validação de redes.
+                    </p>
+
+                    <div class="badges">
+                        <span class="badge">Python</span>
+                        <span class="badge">Redes</span>
+                        <span class="badge">Segurança</span>
+                    </div>
+
+                    <a href="#" class="project-link">
+                        Ver Projeto →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- PROJETO 2 -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+                    <i class="fab fa-java" style="color:#f89820;"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Sistema Bancário</h3>
+
+                    <p>
+                        Aplicação Java utilizando conceitos de orientação
+                        a objetos como encapsulamento, herança e polimorfismo.
+                    </p>
+
+                    <div class="badges">
+                        <span class="badge">Java</span>
+                        <span class="badge">POO</span>
+                        <span class="badge">Lógica</span>
+                    </div>
+
+                    <a href="#" class="project-link">
+                        Ver Projeto →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- PROJETO 3 -->
+
+            <div class="project-card">
+
+                <div class="project-top">
+                    <i class="fas fa-database" style="color:#00f2fe;"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Modelagem de Banco de Dados</h3>
+
+                    <p>
+                        Estruturação de sistemas relacionais utilizando
+                        modelagem DER e organização de entidades.
+                    </p>
+
+                    <div class="badges">
+                        <span class="badge">SQL</span>
+                        <span class="badge">Banco de Dados</span>
+                        <span class="badge">DER</span>
+                    </div>
+
+                    <a href="#" class="project-link">
+                        Ver Projeto →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTATO -->
+
+    <section id="contato">
+
+        <h2 class="section-title">Contato</h2>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="socials">
+
+            <a href="#">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="#">
+                <i class="fab fa-linkedin"></i>
+            </a>
+
+            <a href="mailto:seuemail@gmail.com">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 • Isaac Sobral • Portfólio Profissional
+        </p>
+
+    </footer>
+
+</body>
+</html>
